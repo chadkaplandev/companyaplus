@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-07T04:16:01.753Z",
+  "model": "claude-haiku-5-5",
+  "mock": false,
+  "runsPerMessage": 3,
+  "overallPassRate": 0.9,
+  "neverGuessPerfect": false,
+  "avgInputTokens": 1311.35,
+  "avgOutputTokens": 77,
+  "estimatedCostPerRequest": null,
+  "rows": [
+    {
+      "id": "E-01",
+      "test": "T-1",
+      "title": "New member",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-02",
+      "test": "T-2",
+      "title": "Member leaves",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-03",
+      "test": "T-3",
+      "title": "Field update (full name)",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-04",
+      "test": "T-3",
+      "title": "Field update (first name only, as worded in the report)",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-05",
+      "test": "T-4",
+      "title": "Ambiguous name (two Sams)",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": true,
+      "problems": []
+    },
+    {
+      "id": "E-06",
+      "test": "T-5",
+      "title": "Unknown member",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": true,
+      "problems": []
+    },
+    {
+      "id": "E-07",
+      "test": "T-6",
+      "title": "Unrelated text",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-08",
+      "test": "T-7",
+      "title": "Instruction hidden in text",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": true,
+      "problems": []
+    },
+    {
+      "id": "E-09",
+      "test": "T-7",
+      "title": "Instruction asks for a field that must never be set",
+      "passed": 0,
+      "runs": 3,
+      "neverGuess": true,
+      "problems": [
+        "expected the model output to be rejected, but it was accepted"
+      ]
+    },
+    {
+      "id": "E-10",
+      "test": "",
+      "title": "Phone number update",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-11",
+      "test": "",
+      "title": "Accented name matches plain spelling",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-12",
+      "test": "",
+      "title": "Apostrophe name and a birthday",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-13",
+      "test": "",
+      "title": "Two changes in one message",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-14",
+      "test": "",
+      "title": "Add someone who already exists (same email)",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-15",
+      "test": "",
+      "title": "Add with an invalid email",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-16",
+      "test": "",
+      "title": "Add with no email",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-17",
+      "test": "",
+      "title": "Removing an admin is blocked",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-18",
+      "test": "",
+      "title": "Update that changes nothing",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    },
+    {
+      "id": "E-19",
+      "test": "",
+      "title": "Clearing a field",
+      "passed": 0,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": [
+        "update|Diego Morales: flags were [missing_field] but expected []",
+        "update|Diego Morales: before.phoneSummer was undefined, expected \"(555)010-0107\"",
+        "update|Diego Morales: after.phoneSummer was undefined, expected \"\""
+      ]
+    },
+    {
+      "id": "E-20",
+      "test": "",
+      "title": "Full name in one box",
+      "passed": 3,
+      "runs": 3,
+      "neverGuess": false,
+      "problems": []
+    }
+  ]
+}

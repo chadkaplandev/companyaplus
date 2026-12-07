@@ -4,11 +4,11 @@ A login-protected web app for an organization whose member roster changes consta
 
 - **Repository:** https://github.com/chadkaplandev/companyaplus
 - **Production site:** https://coaplus.org (login required, holds real member data, not open to the public)
-- **Demo site (fictional data):** `<add the demo URL here once deployed>`
+- **Demo site (fictional data):** `https://companyaplus-pm8a.netlify.app/`
 - **Course:** CEN 4010 Principles of Software Engineering, Final Project. Full design write-up: the Solution Design Report (PDF).
 
 > Every name, email and phone number in this repository, its tests and its demo is **fictional**. No real member data, credentials or keys are committed. See [Sample data](#sample-data).
-
+cd back
 ## How the AI intake works
 
 ```mermaid
