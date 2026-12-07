@@ -7,7 +7,7 @@ const fullName = (m) => [m.firstName, m.lastName].filter(Boolean).join(' ');
 const summary = (m) => ({ id: m.id, name: fullName(m), email: m.email });
 
 // Turns the validated model output into "proposed change" records (report section 5.1).
-// Nothing here touches the database. Every doubtful item gets a flag instead of a guess (FR-7).
+// Nothing here touches the database. Every doubtful item gets a flag instead of a guess (FR-8).
 //
 // flag = { code, reason, blocking, candidates? }
 //   blocking true  -> the admin has to fix or choose something before this can be approved

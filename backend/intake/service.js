@@ -8,7 +8,7 @@ const { AiServiceError, IntakeError } = require('./errors');
 
 const MANUAL_HINT = 'You can still add and edit members by hand on the Members tab.';
 
-// FR-12: empty, wrong-type or oversized input is turned away before anything costs money
+// FR-13: empty, wrong-type or oversized input is turned away before anything costs money
 function cleanInput(text) {
   if (typeof text !== 'string') throw new IntakeError('empty_input', 'Paste the update text first.');
   const cleaned = text.replace(/[^\S\n\t]+/g, ' ').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim();

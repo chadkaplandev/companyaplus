@@ -135,7 +135,7 @@ test('T-6: unrelated text gives a clear message and no changes', async () => {
   });
 });
 
-test('FR-12: empty, blank, oversized and non-text input is turned away before the model is called', async () => {
+test('FR-13: empty, blank, oversized and non-text input is turned away before the model is called', async () => {
   await withApp({ changes: [] }, async ({ extractor, app, token }) => {
     for (const body of [{}, { text: '' }, { text: '   \n\t ' }, { text: 123 }, { text: 'x'.repeat(4001) }]) {
       const res = await app.call('/propose', { method: 'POST', token, body });
@@ -341,7 +341,7 @@ test('one failing item does not block the good ones, and pending items are never
   });
 });
 
-test('FR-11: if the audit log cannot be written the change is not made', async () => {
+test('FR-12: if the audit log cannot be written the change is not made', async () => {
   await withApp({ changes: [] }, async ({ repo, app, token }) => {
     repo.failAudit = true;
     const before = repo.count();

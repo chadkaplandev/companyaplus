@@ -4,11 +4,11 @@ A login-protected web app for an organization whose member roster changes consta
 
 - **Repository:** https://github.com/chadkaplandev/companyaplus
 - **Production site:** https://coaplus.org (login required, holds real member data, not open to the public)
-- **Demo site (fictional data):** `https://companyaplus-pm8a.netlify.app/`
+- **Demo site (fictional data):** https://companyaplus-pm8a.netlify.app/
 - **Course:** CEN 4010 Principles of Software Engineering, Final Project. Full design write-up: the Solution Design Report (PDF).
 
 > Every name, email and phone number in this repository, its tests and its demo is **fictional**. No real member data, credentials or keys are committed. See [Sample data](#sample-data).
-cd back
+
 ## How the AI intake works
 
 ```mermaid
@@ -32,11 +32,11 @@ Key design points (each is covered by automated tests, see [docs/VALIDATION.md](
 
 | Concern | What the code does | Requirement |
 |---|---|---|
-| Human authority | `propose` never writes. `apply` writes only items the admin approved, one by one. | FR-9, FR-10, NFR-3 |
-| Never guess | The model **never sees the roster**. Plain code matches names. Two matches means "ambiguous", zero means "not found", and either way the admin must choose. | FR-7, NFR-1 |
-| Untrusted output | The model must call one tool. Its answer is checked against a strict schema. Unknown fields (such as `role`) or too many removals reject the whole answer. | FR-6, FR-12 |
+| Human authority | `propose` never writes. `apply` writes only items the admin approved, one by one. | FR-10, FR-11, NFR-3 |
+| Never guess | The model **never sees the roster**. Plain code matches names. Two matches means "ambiguous", zero means "not found", and either way the admin must choose. | FR-8, NFR-1 |
+| Untrusted output | The model must call one tool. Its answer is checked against a strict schema. Unknown fields (such as `role`) or too many removals reject the whole answer. | FR-7, FR-13 |
 | Untrusted input | Pasted text is wrapped as data. Even if the model is fooled, the schema, field allow-list and approval step still stand. | T-7 |
-| Accountability | Every approved or rejected item is logged with approver and time. The log entry is written *before* the change, and if it cannot be written the change is not made. Removals keep a full snapshot. | FR-11 |
+| Accountability | Every approved or rejected item is logged with approver and time. The log entry is written *before* the change, and if it cannot be written the change is not made. Removals keep a full snapshot. | FR-12 |
 | Access control | Valid login, admin role, and a fresh database check that the user is still an admin. | NFR-2 |
 | Reliability | 25 s timeout, one retry for temporary errors. If the AI is down the admin sees a clear message and the Members tab still works. | NFR-4 |
 | Cost | 4,000-character input cap, 10 requests per minute per admin, capped output size, token usage reported on every request. | NFR-7 |

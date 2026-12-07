@@ -152,7 +152,7 @@ export const removeField = (item, key) => {
 
 export const decide = (item, decision) => ({ ...item, decision });
 
-// rows for the before / after view (FR-8)
+// rows for the before / after view (FR-9)
 export const diffRows = (item) => {
   if (item.type === 'remove') {
     return EDITABLE_FIELDS

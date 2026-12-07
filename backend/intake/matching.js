@@ -1,7 +1,7 @@
 'use strict';
 
 // Matches a name from the pasted text to existing members. This is plain code on purpose:
-// the model never sees the roster and never decides which member is meant (FR-7, NFR-1).
+// the model never sees the roster and never decides which member is meant (FR-8, NFR-1).
 
 const norm = (s) =>
   String(s || '')

@@ -26,7 +26,7 @@ These tests run a real Express app with the real login checks and an in-memory r
 
 Note on T-9: the automated test proves a failed AI call changes nothing and the intake service stays healthy. That the Members tab still works by hand uses code this project did not change, so confirm it once in the running app (step 8 of [DEMO.md](DEMO.md)).
 
-Other behavior covered: input limits (FR-12), the server re-checking every approved item, admins and yourself cannot be removed, one bad item does not block good ones, a failed audit write blocks the change, rate limiting and token usage reporting (NFR-7), the API key never appearing in errors or request bodies (NFR-2), and no roster data being sent to the model (NFR-1).
+Other behavior covered: input limits (FR-13), the server re-checking every approved item, admins and yourself cannot be removed, one bad item does not block good ones, a failed audit write blocks the change, rate limiting and token usage reporting (NFR-7), the API key never appearing in errors or request bodies (NFR-2), and no roster data being sent to the model (NFR-1).
 
 ### Is the test suite actually sensitive?
 

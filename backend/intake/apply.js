@@ -9,7 +9,7 @@ const { IntakeError } = require('./errors');
 class ItemError extends Error {}
 
 // Checks the shape of the "apply" request. The server never trusts the browser's before/after view:
-// each approved item is re-checked from scratch below (FR-10, NFR-3).
+// each approved item is re-checked from scratch below (FR-11, NFR-3).
 function validateApplyRequest(body) {
   const bad = (m) => new IntakeError('bad_request', m, 400);
   if (!body || typeof body !== 'object') throw bad('Nothing to apply.');
@@ -48,7 +48,7 @@ const nameOf = (m) => [m.firstName, m.lastName].filter(Boolean).join(' ');
 
 // Applies the approved items one at a time. One bad item never blocks the good ones.
 // Audit entries are written BEFORE the change (as "pending") and finished afterwards, so a crash
-// cannot leave a change without a record (FR-11).
+// cannot leave a change without a record (FR-12).
 async function applyDecisions({ request, admin, repo }) {
   const source = { requestId: request.requestId, sha256: request.sha256 };
   const results = [];

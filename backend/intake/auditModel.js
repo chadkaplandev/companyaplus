@@ -1,6 +1,6 @@
 'use strict';
 
-// Audit log for roster changes made through the intake feature (FR-11).
+// Audit log for roster changes made through the intake feature (FR-12).
 // createdAt is the "when". approvedBy is the admin who approved it, checked against the database at apply time.
 // The pasted text itself is NOT stored, only a hash and the request id, to keep personal details out of the log (NFR-1).
 function buildAuditModel(mongoose) {

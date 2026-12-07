@@ -6,7 +6,7 @@ const { EDITABLE_FIELDS } = require('./fields');
 const ACTIONS = ['add', 'update', 'remove'];
 
 // Strict check of what the model sent back. Anything that does not fit is rejected and nothing is proposed.
-// (FR-6, NFR-3: the model's output is untrusted data until it passes this check)
+// (FR-7, NFR-3: the model's output is untrusted data until it passes this check)
 function validateModelOutput(output) {
   const fail = (error) => ({ ok: false, error });
 
