@@ -7,6 +7,12 @@ const cors = require('cors');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
+const { formatPhone } = require('./lib/phone');
+const { createAuth } = require('./middleware/auth');
+const { buildAuditModel } = require('./intake/auditModel');
+const { createMongoRepo } = require('./intake/mongoRepo');
+const { createExtractor } = require('./intake/aiClient');
+const { createIntakeRouter } = require('./intake/router');
 
 const app = express();
 app.use(cors());
@@ -14,6 +20,10 @@ app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+if (!process.env.JWT_SECRET) {
+  // anyone who knows the fallback could forge an admin login, so make this impossible to miss
+  console.warn('WARNING: JWT_SECRET is not set. Using an insecure development secret. Set JWT_SECRET before deploying.');
+}
 // stripping trailing slashes so the reset link never turns into "//reset-password"
 const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/+$/, '');
 const BREVO_API_KEY = process.env.BREVO_API_KEY;
@@ -72,6 +82,7 @@ const User = mongoose.model('User', userSchema);
 const Event = mongoose.model('Event', eventSchema);
 const Announcement = mongoose.model('Announcement', announcementSchema);
 const Attachment = mongoose.model('Attachment', attachmentSchema);
+const RosterAudit = buildAuditModel(mongoose); // log of changes made through the AI roster intake
 
 const ALLOWED_ATTACHMENT_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
 const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024; // 5 MB per file
@@ -108,14 +119,7 @@ const cleanPicture = (pic) => {
 const PHONE_FIELDS = ['phoneCell', 'phoneHome', 'phoneSummer'];
 const PHONE_LABELS = { phoneCell: 'Cell phone', phoneHome: 'Home phone', phoneSummer: 'Summer phone' };
 
-// any 10 digits become (123)456-7890. '' means no number, null means it wasn't a full 10-digit number
-const formatPhone = (raw) => {
-  let digits = String(raw || '').replace(/\D/g, '');
-  if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
-  if (digits.length === 0) return '';
-  if (digits.length !== 10) return null;
-  return `(${digits.slice(0, 3)})${digits.slice(3, 6)}-${digits.slice(6)}`;
-};
+// formatPhone lives in lib/phone.js so the roster intake feature follows the exact same rule
 
 const cleanPhones = (body) => {
   const values = {};
@@ -236,35 +240,22 @@ const migrateOldFields = async () => {
 };
 
 // ---------- DB Connection ----------
-mongoose.connect(process.env.MONGODB_URI)
-  .then(async () => {
-    console.log('Connected to MongoDB');
-    try {
-      await migrateOldFields();
-    } catch (err) {
-      console.error('Migration problem:', err);
-    }
-  })
-  .catch((err) => console.error('MongoDB connection error:', err));
+// only runs when the server is started directly (npm start / npm run dev), so tests can import this file safely
+const connectDatabase = () =>
+  mongoose.connect(process.env.MONGODB_URI)
+    .then(async () => {
+      console.log('Connected to MongoDB');
+      try {
+        await migrateOldFields();
+      } catch (err) {
+        console.error('Migration problem:', err);
+      }
+    })
+    .catch((err) => console.error('MongoDB connection error:', err));
 
 // ---------- Auth Middleware ----------
-const authenticate = (req, res, next) => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
-  if (!token) return res.status(401).json({ message: 'Access token required' });
-
-  jwt.verify(token, JWT_SECRET, (err, payload) => {
-    if (err) return res.status(403).json({ message: 'Invalid or expired token' });
-    req.userId = payload.id;
-    req.userRole = payload.role;
-    next();
-  });
-};
-
-const requireAdmin = (req, res, next) => {
-  if (req.userRole !== 'admin') return res.status(403).json({ message: 'Admin access required' });
-  next();
-};
+// (moved to middleware/auth.js so the tests can use the real thing)
+const { authenticate, requireAdmin } = createAuth(JWT_SECRET);
 
 // ---------- Email Helper (Brevo) ----------
 const sendResetEmail = async (toEmail, toName, resetUrl) => {
@@ -822,6 +813,18 @@ app.post(
   }
 );
 
+// ---------- AI roster intake (admin only) ----------
+// The AI only proposes. Nothing is written until an admin approves it on the Roster Update screen.
+app.use('/api/intake', createIntakeRouter({
+  authenticate,
+  requireAdmin,
+  repo: createMongoRepo({ mongoose, User, AuditLog: RosterAudit }),
+  extractor: createExtractor({
+    apiKey: process.env.ANTHROPIC_API_KEY,
+    model: process.env.ANTHROPIC_MODEL || undefined
+  })
+}));
+
 // ---------- Health check ----------
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
@@ -836,4 +839,9 @@ app.use((err, req, res, next) => {
 
 // ---------- Start Server ----------
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (require.main === module) {
+  connectDatabase();
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+module.exports = { app, models: { User, Event, Announcement, Attachment, RosterAudit } };

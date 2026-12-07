@@ -17,6 +17,7 @@ import AnnouncementModal, { Attachments } from './components/AnnouncementModal';
 import ImportModal from './components/ImportModal';
 import MailingListModal from './components/MailingListModal';
 import MonthCalendar from './components/MonthCalendar';
+import RosterUpdatePanel from './components/RosterUpdatePanel';
 import AnnouncementBody from './components/AnnouncementBody'
 
 export default function Dashboard({ currentUser, token, onLogout }) {
@@ -311,7 +312,16 @@ export default function Dashboard({ currentUser, token, onLogout }) {
           <button onClick={() => setTab('members')} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === 'members' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'}`}>
             Members
           </button>
+          {isAdmin && (
+            <button onClick={() => setTab('roster')} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === 'roster' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'}`}>
+              Roster Update
+            </button>
+          )}
         </div>
+
+        {tab === 'roster' && isAdmin && (
+          <RosterUpdatePanel token={token} members={users} onApplied={loadUsers} />
+        )}
 
         {tab === 'calendar' && (
           <div className="bg-white rounded-xl shadow-sm p-6">
